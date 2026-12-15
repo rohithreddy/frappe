@@ -127,7 +127,7 @@ it("hides Theme and who is signed in, and saves the steps switch through set_pre
 
 it("reports a typed key as unsaved until it connects or goes back", async () => {
   call.mockImplementation(async (method: string) =>
-    method === "frappe.flow.api.setup.connect" ? { ok: true, message: "" } : {},
+    method === "frappe.flow.api.provider_setup.connect" ? { ok: true, message: "" } : {},
   );
   const { FLOW_SETTINGS_DIRTY } = await import("../host");
   let dirty: Ref<boolean> | null = null;
@@ -161,7 +161,7 @@ it("reports a typed key as unsaved until it connects or goes back", async () => 
   expect(dirty!.value).toBe(true);
   root.querySelector("form")!.dispatchEvent(new Event("submit"));
   await settle();
-  expect(call).toHaveBeenCalledWith("frappe.flow.api.setup.connect", {
+  expect(call).toHaveBeenCalledWith("frappe.flow.api.provider_setup.connect", {
     provider: "anthropic",
     api_key: "my-key",
     base_url: undefined,

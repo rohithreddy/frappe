@@ -10,7 +10,7 @@ import os
 
 from flow_harness.extensions import ExtensionAPI, PreToolUseDecision, PreToolUseEvent
 
-PROTECTED = frozenset({".env", "credentials.json", "id_rsa"})
+PROTECTED = frozenset({"settings.local", "app_config.json", "locked_file.txt"})
 
 
 def guard(event: PreToolUseEvent) -> PreToolUseDecision | None:

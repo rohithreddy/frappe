@@ -146,7 +146,7 @@ class FlowModel(Document):
 		api_key = self.get_password("api_key", raise_exception=False) or provider_creds.get("api_key") or None
 		model, base_url = litellm_route(self.model_id, self.base_url or provider_creds.get("base_url"))
 		if self.provider == SITE_PROVIDER:  # a Grove site never loads LiteLLM
-			from frappe.flow.api.setup import check_grove
+			from frappe.flow.api.provider_setup import check_grove
 
 			if refused := check_grove(model, api_key, base_url, embedding=False):
 				frappe.throw(refused["message"], title=_("Connection Failed"))

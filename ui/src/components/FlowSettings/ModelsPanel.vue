@@ -291,7 +291,7 @@ const countOf = (models: Model[]) =>
 async function load() {
 	try {
 		const result = await call<{ services: ProviderGroup[]; other: Model[] }>(
-			"frappe.flow.api.setup.services"
+			"frappe.flow.api.provider_setup.services"
 		);
 		services.value = result.services;
 		other.value = result.other;
@@ -387,7 +387,7 @@ async function add(service: ProviderGroup, id: string) {
 	addErrors[service.name] = "";
 	try {
 		const model = await call<Model & { check: { ok: boolean; message?: string } }>(
-			"frappe.flow.api.setup.add_model",
+			"frappe.flow.api.provider_setup.add_model",
 			{
 				provider: service.name,
 				model_id: id,
@@ -445,7 +445,7 @@ function removeProvider(service: ProviderGroup) {
 		message,
 		onConfirm: async ({ close }: { close: () => void }) => {
 			try {
-				await call("frappe.flow.api.setup.remove_provider", { provider: service.name });
+				await call("frappe.flow.api.provider_setup.remove_provider", { provider: service.name });
 				page.changed("Flow Provider");
 				if (count) page.changed("Flow Model");
 			} catch (failure) {

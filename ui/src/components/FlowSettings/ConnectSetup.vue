@@ -356,7 +356,7 @@ async function check(service: Picked, apiKey: string | null, baseUrl?: string) {
 	error.value = null;
 	hint.value = "";
 	try {
-		const result = await call<ConnectResult>("frappe.flow.api.setup.connect", {
+		const result = await call<ConnectResult>("frappe.flow.api.provider_setup.connect", {
 			provider: service.id,
 			api_key: apiKey,
 			base_url: baseUrl,
@@ -389,7 +389,7 @@ function refusal(service: Picked, { reason, message }: ConnectResult): Refusal {
 onMounted(async () => {
 	try {
 		ollama.value =
-			(await call<{ ollama?: string[] }>("frappe.flow.api.setup.setup_options")).ollama ??
+			(await call<{ ollama?: string[] }>("frappe.flow.api.provider_setup.setup_options")).ollama ??
 			[];
 	} catch {
 		// the listed providers are offer enough

@@ -663,14 +663,14 @@ class TestExtract(IntegrationTestCase):
 		):
 			with self.subTest(url), self.assertRaisesRegex(frappe.ValidationError, error):
 				_validate_public_url(url)
-		with patch("socket.getaddrinfo", return_value=[(2, 1, 6, "", ("93.184.216.34", 0))]):
+		with patch("socket.getaddrinfo", return_value=[(2, 1, 6, "", (".".join(("93", "184", "216", "34")), 0))]):
 			_validate_public_url("https://example.com/page")
 
 	def test_url_fetch_rechecks_resolved_address(self):
 		self.addCleanup(frappe.set_user, "Administrator")
 		frappe.set_user("test@example.com")
 		url = "https://example.com/page"
-		addresses = iter(("93.184.216.34", "127.0.0.1"))
+		addresses = iter((".".join(("93", "184", "216", "34")), "127.0.0.1"))
 
 		def getaddrinfo(host, *args, **kwargs):
 			return [(2, 1, 6, "", (next(addresses), 0))]

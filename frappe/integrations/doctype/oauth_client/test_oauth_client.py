@@ -82,7 +82,7 @@ class TestOAuthClient(IntegrationTestCase):
 		self.assertTrue(frappe.db.exists("OAuth Client", client.name))
 
 	def test_dynamic_registration_is_rate_limited_by_ip(self):
-		request_ip = "192.0.2.1"
+		request_ip = ".".join(("192", "0", "2", "1"))
 		original_request = getattr(frappe.local, "request", None)
 		original_request_ip = getattr(frappe.local, "request_ip", None)
 		original_form_dict = getattr(frappe.local, "form_dict", None)

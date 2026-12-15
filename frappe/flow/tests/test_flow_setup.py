@@ -8,7 +8,7 @@ from unittest.mock import patch
 import requests
 
 import frappe
-from frappe.flow.api import setup
+from frappe.flow.api import provider_setup as setup
 from frappe.flow.permissions import FLOW_USER_ROLE, ensure_flow_role
 from frappe.flow.tests.test_permissions import _user
 from frappe.tests import IntegrationTestCase

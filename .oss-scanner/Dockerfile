@@ -36,7 +36,8 @@ RUN printf '[mysqld]\ncharacter-set-client-handshake = FALSE\ncharacter-set-serv
 
 # Node and yarn, through nvm as frappe_docker does, somewhere both root and frappe can use them.
 RUN mkdir -p "${NVM_DIR}" \
-    && curl -fsSL https://raw.githubusercontent.com/nvm-sh/nvm/v0.40.6/install.sh | bash \
+    && git clone --depth=1 --branch v0.40.6 https://github.com/nvm-sh/nvm.git "${NVM_DIR}" \
+    && rm -rf "${NVM_DIR}/.git" \
     && . "${NVM_DIR}/nvm.sh" \
     && nvm install "${NODE_VERSION}" && nvm alias default "${NODE_VERSION}" \
     && npm install -g yarn \

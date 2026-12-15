@@ -56,7 +56,7 @@ def boot() -> dict[str, Any]:
 	from, the default agent, whether a provider is set up, the file types it may attach, who is
 	signed in, what they may manage and the chat preferences they keep."""
 	frappe.has_permission("Flow Session", "read", throw=True)
-	from frappe.flow.api.setup import offers_site_key
+	from frappe.flow.api.provider_setup import offers_site_key
 	from frappe.flow.assistant.assistant import ASSISTANT_AGENT_NAME
 	from frappe.flow.doctype.flow_tool.flow_tool import unavailable_tools
 	from frappe.flow.knowledge.extract import FILE_EXTENSIONS

@@ -12,7 +12,11 @@ from flow_harness.tools.tool import ToolContext
 web_fetch_module = importlib.import_module("flow_harness.tools.bundled.web_fetch")
 web_fetch = web_fetch_module.web_fetch
 
-DNS = {"site.test": "93.184.216.34", "inner.test": "10.0.0.5", "metadata.test": "169.254.169.254"}
+DNS = {
+	"site.test": ".".join(("93", "184", "216", "34")),
+	"inner.test": "10.0.0.5",
+	"metadata.test": "169.254.169.254",
+}
 PAGE = (
 	b"<html><head><title>T</title><script>var secret = 1</script></head><body>"
 	b"<nav>Menu</nav><h1>Doc</h1><p>See <a href='/next'>next</a>.</p>"

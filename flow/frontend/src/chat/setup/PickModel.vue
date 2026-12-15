@@ -59,7 +59,7 @@ async function add(id) {
 	adding.value = id.slice(props.provider.length + 1);
 	error.value = "";
 	try {
-		const model = await call("frappe.flow.api.setup.add_model", { provider: props.provider, model_id: id, for_chat: 1 });
+		const model = await call("frappe.flow.api.provider_setup.add_model", { provider: props.provider, model_id: id, for_chat: 1 });
 		if (model.check.ok) return emit("added", model);
 		error.value = model.check.message;
 	} catch (failure) {

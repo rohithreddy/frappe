@@ -599,13 +599,13 @@ test("the site key's notice links the processors, adds the key's provider once a
 	reject.click();
 	assert.deepEqual(events, ["rejected"]);
 
-	transport.answers["frappe.flow.api.setup.use_site_key"] = { ok: false, message: "Couldn't reach Grove." };
+	transport.answers["frappe.flow.api.provider_setup.use_site_key"] = { ok: false, message: "Couldn't reach Grove." };
 	accept.click();
 	await settle();
 	assert.ok(el.textContent.includes("Couldn't reach Grove."));
 	assert.equal(accept.disabled, false, "it can be tried again");
 
-	transport.answers["frappe.flow.api.setup.use_site_key"] = { ok: true };
+	transport.answers["frappe.flow.api.provider_setup.use_site_key"] = { ok: true };
 	accept.click();
 	await settle();
 	assert.deepEqual(events, ["rejected", "accepted"]);

@@ -31,7 +31,7 @@ async function accept() {
 	busy.value = true;
 	error.value = "";
 	try {
-		const result = await call("frappe.flow.api.setup.use_site_key");
+		const result = await call("frappe.flow.api.provider_setup.use_site_key");
 		if (result.ok) return emit("accepted");
 		error.value = result.message;
 	} catch (failure) {

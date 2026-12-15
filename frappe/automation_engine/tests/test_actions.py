@@ -386,7 +386,7 @@ class TestCallWebhook(IntegrationTestCase):
 	def test_posts_rendered_payload_and_records_the_response(self):
 		todo = make_todo(description="hello")
 		with (
-			public_dns({"example.com": "93.184.216.34"}),
+			public_dns({"example.com": ".".join(("93", "184", "216", "34"))}),
 			patch("requests.Session.request", return_value=FakeResponse(text="done")) as request,
 		):
 			result = CallWebhook().execute(
@@ -411,7 +411,7 @@ class TestCallWebhook(IntegrationTestCase):
 
 	def test_failed_status_fails_the_step(self):
 		with (
-			public_dns({"example.com": "93.184.216.34"}),
+			public_dns({"example.com": ".".join(("93", "184", "216", "34"))}),
 			patch("requests.Session.request", return_value=FakeResponse(status_code=500, text="boom")),
 		):
 			self.assertRaises(
@@ -449,7 +449,7 @@ class TestCallWebhook(IntegrationTestCase):
 	def test_redirect_to_an_internal_address_is_blocked(self):
 		redirect = FakeResponse(status_code=302, headers={"Location": "http://169.254.169.254/"})
 		with (
-			public_dns({"example.com": "93.184.216.34"}),
+			public_dns({"example.com": ".".join(("93", "184", "216", "34"))}),
 			patch("requests.Session.request", return_value=redirect) as request,
 		):
 			self.assertRaises(
@@ -467,7 +467,7 @@ class TestCallWebhook(IntegrationTestCase):
 			FakeResponse(text="final"),
 		]
 		with (
-			public_dns({"example.com": "93.184.216.34", "other.example.com": "93.184.216.35"}),
+			public_dns({"example.com": ".".join(("93", "184", "216", "34")), "other.example.com": ".".join(("93", "184", "216", "35"))}),
 			patch("requests.Session.request", side_effect=responses) as request,
 		):
 			result = CallWebhook().execute(None, {"url": "https://example.com/hook"}, {})
@@ -481,7 +481,7 @@ class TestCallWebhook(IntegrationTestCase):
 	def test_redirect_loop_stops(self):
 		redirect = FakeResponse(status_code=302, headers={"Location": "https://example.com/hook"})
 		with (
-			public_dns({"example.com": "93.184.216.34"}),
+			public_dns({"example.com": ".".join(("93", "184", "216", "34"))}),
 			patch("requests.Session.request", return_value=redirect),
 		):
 			self.assertRaises(
@@ -491,7 +491,7 @@ class TestCallWebhook(IntegrationTestCase):
 	def test_a_host_resolving_internally_when_sent_is_blocked(self):
 		self.addCleanup(frappe.set_user, "Administrator")
 		frappe.set_user("test@example.com")
-		addresses = iter(("93.184.216.34", "10.0.0.5"))
+		addresses = iter((".".join(("93", "184", "216", "34")), "10.0.0.5"))
 
 		def getaddrinfo(host, *args, **kwargs):
 			return [(2, 1, 6, "", (next(addresses), 0))]

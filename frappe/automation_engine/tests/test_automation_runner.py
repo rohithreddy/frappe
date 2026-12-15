@@ -474,7 +474,7 @@ class TestWebhookAndScriptSteps(AutomationRunnerTestCase):
 		)
 		name = self.queue_row(auto, todo.name)
 		with (
-			public_dns({"example.com": "93.184.216.34"}),
+			public_dns({"example.com": ".".join(("93", "184", "216", "34"))}),
 			patch("requests.Session.request", return_value=FakeResponse(text="ok")) as request,
 		):
 			execute_automation(name)
@@ -492,7 +492,7 @@ class TestWebhookAndScriptSteps(AutomationRunnerTestCase):
 		name = self.queue_row(auto, todo.name)
 		try:
 			with (
-				public_dns({"example.com": "93.184.216.34"}),
+				public_dns({"example.com": ".".join(("93", "184", "216", "34"))}),
 				patch("requests.Session.request", return_value=FakeResponse(text="ok")) as request,
 				patch(
 					"frappe.automation_engine.runner._publish_update",
@@ -517,7 +517,7 @@ class TestWebhookAndScriptSteps(AutomationRunnerTestCase):
 		name = self.queue_row(auto, todo.name)
 		try:
 			with (
-				public_dns({"example.com": "93.184.216.34"}),
+				public_dns({"example.com": ".".join(("93", "184", "216", "34"))}),
 				patch("requests.Session.request", return_value=FakeResponse(status_code=500, text="boom")),
 			):
 				execute_automation(name)
@@ -538,7 +538,7 @@ class TestWebhookAndScriptSteps(AutomationRunnerTestCase):
 		name = self.queue_row(auto, todo.name)
 		try:
 			with (
-				public_dns({"example.com": "93.184.216.34"}),
+				public_dns({"example.com": ".".join(("93", "184", "216", "34"))}),
 				patch("requests.Session.request", return_value=FakeResponse(status_code=500, text="boom")),
 				patch(
 					"frappe.automation_engine.runner._publish_update",

@@ -19,7 +19,7 @@ export interface Model {
 	embedding?: number | boolean;
 }
 
-/** A connected Flow Provider with its models, from `frappe.flow.api.setup.services`. */
+/** A connected Flow Provider with its models, from `frappe.flow.api.provider_setup.services`. */
 export interface ProviderGroup {
 	name: string;
 	label: string;

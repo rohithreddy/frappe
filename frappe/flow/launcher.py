@@ -4,7 +4,7 @@
 """Adds Flow's launcher to the pages of Desk, Studio and the apps-screen apps, which share no script."""
 
 import frappe
-from frappe.flow.api.setup import can_connect
+from frappe.flow.api.provider_setup import can_connect
 from frappe.flow.lib.model import is_enabled
 from frappe.utils import get_assets_json
 from frappe.utils.jinja_globals import bundled_asset

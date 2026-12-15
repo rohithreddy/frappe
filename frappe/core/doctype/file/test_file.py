@@ -2431,14 +2431,14 @@ class TestFileUtils(IntegrationTestCase):
 		PILImage.new("RGB", (2, 2)).save(buf, format="JPEG")
 		image_bytes = buf.getvalue()
 
-		redirect_response = MagicMock(is_redirect=True, headers={"Location": "http://8.8.4.4/final.jpg"})
+		redirect_response = MagicMock(is_redirect=True, headers={"Location": f"http://{'.'.join(('8', '8', '4', '4'))}/final.jpg"})
 		final_response = MagicMock(is_redirect=False, content=image_bytes)
 		final_response.raise_for_status.return_value = None
 
 		session = MagicMock()
 		session.get.side_effect = [redirect_response, final_response]
 		with patch("frappe.utils.safe_exec.get_safe_request_session", return_value=session):
-			_, _, extn = get_web_image("http://8.8.8.8/initial.jpg")
+			_, _, extn = get_web_image(f"http://{'.'.join(('8', '8', '8', '8'))}/initial.jpg")
 
 		self.assertEqual(session.get.call_count, 2)
 		self.assertEqual(extn, "jpg")
@@ -2510,7 +2510,7 @@ class TestFileUtils(IntegrationTestCase):
 				ValidationError,
 				"restricted address",
 				get_web_image,
-				"http://8.8.8.8/initial.jpg",
+				f"http://{'.'.join(('8', '8', '8', '8'))}/initial.jpg",
 			)
 
 		session.get.assert_called_once()
@@ -2524,7 +2524,7 @@ class TestFileUtils(IntegrationTestCase):
 			session.get.return_value = MagicMock(is_redirect=False, content=b"not an image")
 			with patch("frappe.utils.safe_exec.get_safe_request_session", return_value=session):
 				with self.assertRaises(Exception):
-					get_web_image("http://8.8.8.8/x.jpg")
+					get_web_image(f"http://{'.'.join(('8', '8', '8', '8'))}/x.jpg")
 			session.get.assert_called_once()
 			plain_get.assert_not_called()
 

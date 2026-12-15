@@ -512,7 +512,7 @@ test("the Models tab lists each provider's models, switches one on without askin
 		enabled: 0,
 	};
 	let enabled = 1;
-	transport.answers["frappe.flow.api.setup.services"] = () => ({
+	transport.answers["frappe.flow.api.provider_setup.services"] = () => ({
 		services: [{ name: "anthropic", label: "Anthropic", enabled, models: [{ ...sonnet }, { ...opus }] }],
 		other: [],
 	});
@@ -534,7 +534,7 @@ test("the Models tab lists each provider's models, switches one on without askin
 		"anthropic/claude-haiku-5-5",
 	];
 	const added = [];
-	transport.answers["frappe.flow.api.setup.add_model"] = ({ model_id }) => {
+	transport.answers["frappe.flow.api.provider_setup.add_model"] = ({ model_id }) => {
 		if (model_id === "anthropic/claude-nope")
 			return { check: { ok: false, reason: "not_offered", message: "Anthropic has no model called claude-nope." } };
 		added.push(model_id);
@@ -606,7 +606,7 @@ test("a provider is deleted from its menu with its models", async (t) => {
 	const saved = { ...transport.answers };
 	t.after(() => Object.assign(transport.answers, saved));
 	let gone = false;
-	transport.answers["frappe.flow.api.setup.services"] = () => ({
+	transport.answers["frappe.flow.api.provider_setup.services"] = () => ({
 		services: [
 			{ name: "anthropic", label: "Anthropic", enabled: 1, models: [] },
 			...(gone
@@ -616,7 +616,7 @@ test("a provider is deleted from its menu with its models", async (t) => {
 		other: [],
 	});
 	const removed = [];
-	transport.answers["frappe.flow.api.setup.remove_provider"] = ({ provider }) => void removed.push(provider);
+	transport.answers["frappe.flow.api.provider_setup.remove_provider"] = ({ provider }) => void removed.push(provider);
 	const el = mount(t, ModelsPanel);
 	await until(() => el.textContent.includes("gateway.example.com"));
 	const items = async (label) => {

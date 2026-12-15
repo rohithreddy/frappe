@@ -78,8 +78,13 @@ class AnthropicMessagesModel(ProviderApiModel):
 			"stream": True,
 		}
 		if request.system_prompt:
-			system = {"type": "text", "text": request.system_prompt, "cache_control": _CACHE_CONTROL}
-			payload["system"] = [system]
+			payload.update(
+				{
+					"system": [
+						{"type": "text", "text": request.system_prompt, "cache_control": _CACHE_CONTROL}
+					]
+				}
+			)
 		if request.tools:
 			payload["tools"] = _anthropic_tools(request.tools)
 		if request.max_output_tokens is not None:
