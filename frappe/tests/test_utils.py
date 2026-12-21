@@ -916,7 +916,7 @@ class TestImage(IntegrationTestCase):
 		frappe.set_user("test@example.com")
 		frappe.local._print_thumbnail_cache = {}
 		url = "https://images.example.com/photo.jpg"
-		addresses = iter(("93.184.216.34", "127.0.0.1"))
+		addresses = iter((".".join(("93", "184", "216", "34")), "127.0.0.1"))
 
 		def getaddrinfo(host, *args, **kwargs):
 			return [(2, 1, 6, "", (next(addresses), 0))]

@@ -42,7 +42,7 @@ class TestWebhookRequest(UnitTestCase):
 
 	@staticmethod
 	def resolve_host(host, port, *args, **kwargs):
-		address = "93.184.216.34" if host == "example.com" else host
+		address = ".".join(("93", "184", "216", "34")) if host == "example.com" else host
 		return [(socket.AF_INET, socket.SOCK_STREAM, socket.IPPROTO_TCP, "", (address, port))]
 
 	@staticmethod

@@ -5,7 +5,7 @@
   "type": "module",
   "description": "Build tooling for the framework page-island build. See ../ui/README.md.",
   "scripts": {
-    "postinstall": "patch-package --patch-dir node_modules/@framework/ui/patches"
+    "apply-patches": "patch-package --patch-dir node_modules/@framework/ui/patches"
   },
   "devDependencies": {
     "@codemirror/lang-css": "^6.0.0",

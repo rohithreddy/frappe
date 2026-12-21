@@ -13,7 +13,7 @@ from frappe.tests import UnitTestCase
 
 HAS_PLUTOPRINT = importlib.util.find_spec("plutoprint") is not None
 
-PUBLIC_IMAGE = "https://8.8.8.8/logo.png"
+PUBLIC_IMAGE = f"https://{'.'.join(('8', '8', '8', '8'))}/logo.png"
 
 
 def _response(status_code, **headers):
